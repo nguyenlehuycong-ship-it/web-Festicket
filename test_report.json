@@ -1,0 +1,2141 @@
+{
+  "timestamp": "2026-10-30T02:06:17.209Z",
+  "summary": {
+    "pass": 64,
+    "fail": 5,
+    "skip": 6,
+    "passRate": "92.8%"
+  },
+  "results": [
+    {
+      "id": "TC-AUTH-001",
+      "name": "Dang ky tai khoan thanh cong",
+      "passed": false,
+      "status": 200,
+      "expectedStatus": 200,
+      "body": {
+        "success": true,
+        "message": "Đăng ký thành công! Vui lòng đăng nhập."
+      }
+    },
+    {
+      "id": "TC-AUTH-002",
+      "name": "Dang ky email thieu @",
+      "passed": true,
+      "status": 400,
+      "expectedStatus": 400,
+      "body": {
+        "success": false,
+        "message": "Email không hợp lệ."
+      }
+    },
+    {
+      "id": "TC-AUTH-003",
+      "name": "Dang ky email co .. lien tiep",
+      "passed": true,
+      "status": 400,
+      "expectedStatus": 400,
+      "body": {
+        "success": false,
+        "message": "Email không hợp lệ."
+      }
+    },
+    {
+      "id": "TC-AUTH-004",
+      "name": "Dang ky email bat dau bang dau cham",
+      "passed": true,
+      "status": 400,
+      "expectedStatus": 400,
+      "body": {
+        "success": false,
+        "message": "Email không hợp lệ."
+      }
+    },
+    {
+      "id": "TC-AUTH-005",
+      "name": "Dang ky mat khau 5 ky tu (duoi nguong)",
+      "passed": false,
+      "status": 400,
+      "expectedStatus": 400,
+      "body": {
+        "success": false,
+        "message": "Mật khẩu phải có ít nhất 6 ký tự."
+      }
+    },
+    {
+      "id": "TC-AUTH-006",
+      "name": "Dang ky mat khau 6 ky tu (dung nguong)",
+      "passed": true,
+      "status": 200,
+      "expectedStatus": 200,
+      "body": {
+        "success": true,
+        "message": "Đăng ký thành công! Vui lòng đăng nhập."
+      }
+    },
+    {
+      "id": "TC-AUTH-007",
+      "name": "Dang ky email da ton tai",
+      "passed": false,
+      "status": 400,
+      "expectedStatus": 400,
+      "body": {
+        "success": false,
+        "message": "Email này đã được sử dụng."
+      }
+    },
+    {
+      "id": "TC-AUTH-008",
+      "name": "Dang nhap User thanh cong",
+      "passed": true,
+      "status": 200,
+      "expectedStatus": 200,
+      "body": {
+        "success": true,
+        "message": "Đăng nhập thành công!",
+        "user": {
+          "id": 3,
+          "hoTen": "Nguyen Van A",
+          "email": "testuser_1793325966444@gmail.com",
+          "role": "User"
+        }
+      }
+    },
+    {
+      "id": "TC-AUTH-009",
+      "name": "Dang nhap mat khau sai",
+      "passed": true,
+      "status": 401,
+      "expectedStatus": 401,
+      "body": {
+        "success": false,
+        "message": "Email hoặc mật khẩu không đúng."
+      }
+    },
+    {
+      "id": "TC-AUTH-010",
+      "name": "Dang nhap email khong ton tai",
+      "passed": true,
+      "status": 401,
+      "expectedStatus": 401,
+      "body": {
+        "success": false,
+        "message": "Email hoặc mật khẩu không đúng."
+      }
+    },
+    {
+      "id": "TC-AUTH-011",
+      "name": "Dang nhap Admin -- kiem tra endpoint phan hoi",
+      "passed": true,
+      "status": 401,
+      "expectedStatus": 401,
+      "body": {
+        "success": false,
+        "message": "Email hoặc mật khẩu không đúng."
+      }
+    },
+    {
+      "id": "TC-AUTH-012",
+      "name": "Admin VaiTro=Admin bi tu choi (loi logic)",
+      "passed": "skip",
+      "reason": "Can tai khoan DB cu the -- BUG-001 da ghi nhan"
+    },
+    {
+      "id": "TC-AUTH-013",
+      "name": "Quen mat khau -- email ton tai",
+      "passed": false,
+      "status": 0,
+      "expectedStatus": 200,
+      "body": {
+        "error": "TIMEOUT"
+      }
+    },
+    {
+      "id": "TC-AUTH-014",
+      "name": "Quen mat khau -- email khong ton tai (an thong tin)",
+      "passed": true,
+      "status": 200,
+      "expectedStatus": 200,
+      "body": {
+        "success": true,
+        "message": "Nếu email của bạn tồn tại trong hệ thống, chúng tôi đã gửi Mã OTP đặt lại mật khẩu."
+      }
+    },
+    {
+      "id": "TC-AUTH-015",
+      "name": "Quen mat khau -- thieu email",
+      "passed": true,
+      "status": 400,
+      "expectedStatus": 400,
+      "body": {
+        "success": false,
+        "message": "Vui lòng nhập email."
+      }
+    },
+    {
+      "id": "TC-AUTH-016",
+      "name": "Dat lai mat khau -- OTP khong hop le",
+      "passed": true,
+      "status": 400,
+      "expectedStatus": 400,
+      "body": {
+        "success": false,
+        "message": "Mã OTP không hợp lệ, đã hết hạn hoặc email không chính xác."
+      }
+    },
+    {
+      "id": "TC-AUTH-017",
+      "name": "Dat lai mat khau -- mat khau moi < 6 ky tu",
+      "passed": true,
+      "status": 400,
+      "expectedStatus": 400,
+      "body": {
+        "success": false,
+        "message": "Thông tin không hợp lệ."
+      }
+    },
+    {
+      "id": "TC-AUTH-018",
+      "name": "Dat lai mat khau -- thieu token",
+      "passed": true,
+      "status": 400,
+      "expectedStatus": 400,
+      "body": {
+        "success": false,
+        "message": "Thông tin không hợp lệ."
+      }
+    },
+    {
+      "id": "TC-EVT-001",
+      "name": "Lay danh sach su kien mac dinh",
+      "passed": true,
+      "status": 200,
+      "expectedStatus": 200,
+      "body": [
+        {
+          "MaChuongTrinh": 10,
+          "TenChuongTrinh": "NHÀ XƯỞNG RỒNG Fan Meeting",
+          "Poster": "trangchu/images/anh13.png",
+          "NgayGioBatDau": "2027-11-11T11:30:00.000Z",
+          "DiaDiem": "Yonsei University, Seoul",
+          "TenLoai": "Nhạc sống",
+          "GiaKhoiDiem": "390000.00"
+        },
+        {
+          "MaChuongTrinh": 3,
+          "TenChuongTrinh": "Workshop Làm Nến Thơm",
+          "Poster": "trangchu/images/anh3.png",
+          "NgayGioBatDau": "2027-11-20T02:00:00.000Z",
+          "DiaDiem": "The Craft House",
+          "TenLoai": "Thể thao",
+          "GiaKhoiDiem": "500000.00"
+        },
+        {
+          "MaChuongTrinh": 12,
+          "TenChuongTrinh": "TRIỂN LÃM NGHỆ THUẬT CÔNG NGHỆ METASHOW",
+          "Poster": "trangchu/images/anh15.png",
+          "NgayGioBatDau": "2027-11-20T03:00:00.000Z",
+          "DiaDiem": "Lầu 4, 10 Mai Chí Thọ",
+          "TenLoai": "Thể thao",
+          "GiaKhoiDiem": "250000.00"
+        },
+        {
+          "MaChuongTrinh": 5,
+          "TenChuongTrinh": "K-POP SUPER CONCERT 2026",
+          "Poster": "trangchu/images/anh11.png",
+          "NgayGioBatDau": "2027-11-22T11:00:00.000Z",
+          "DiaDiem": "Vạn Phúc City, TP.HCM",
+          "TenLoai": "Nhạc sống",
+          "GiaKhoiDiem": "1500000.00"
+        },
+        {
+          "MaChuongTrinh": 6,
+          "TenChuongTrinh": "GS25 MUSIC FESTIVAL 2026",
+          "Poster": "trangchu/images/anh8.png",
+          "NgayGioBatDau": "2027-11-22T12:00:00.000Z",
+          "DiaDiem": "Công Viên Sáng Tạo",
+          "TenLoai": "Nhạc sống",
+          "GiaKhoiDiem": "400000.00"
+        },
+        {
+          "MaChuongTrinh": 11,
+          "TenChuongTrinh": "JSOLL OEOE The First Mini Album Showcase",
+          "Poster": "trangchu/images/anh14.png",
+          "NgayGioBatDau": "2027-11-25T12:00:00.000Z",
+          "DiaDiem": "TP.HCM",
+          "TenLoai": "Nhạc sống",
+          "GiaKhoiDiem": "200000.00"
+        },
+        {
+          "MaChuongTrinh": 7,
+          "TenChuongTrinh": "The Week of MICHELIN STARRED CHEFS",
+          "Poster": "trangchu/images/anh9.png",
+          "NgayGioBatDau": "2027-11-26T11:30:00.000Z",
+          "DiaDiem": "LA VELA SAIGON HOTEL",
+          "TenLoai": "Thể thao",
+          "GiaKhoiDiem": "5000000.00"
+        },
+        {
+          "MaChuongTrinh": 8,
+          "TenChuongTrinh": "HÔN NHÂN NÀY GIỮ (Kịch Thái Dương)",
+          "Poster": "trangchu/images/anh10.png",
+          "NgayGioBatDau": "2027-11-28T13:00:00.000Z",
+          "DiaDiem": "Nhà Hát Kịch Idecaf",
+          "TenLoai": "Sân khấu",
+          "GiaKhoiDiem": "350000.00"
+        },
+        {
+          "MaChuongTrinh": 13,
+          "TenChuongTrinh": "CAPTAIN BOY MINI CONCERT MẶT CHẠM MẶT",
+          "Poster": "trangchu/images/anh16.png",
+          "NgayGioBatDau": "2027-11-29T13:00:00.000Z",
+          "DiaDiem": "Nguyễn Du Stadium",
+          "TenLoai": "Nhạc sống",
+          "GiaKhoiDiem": "300000.00"
+        },
+        {
+          "MaChuongTrinh": 9,
+          "TenChuongTrinh": "SAIGON SAKE FEST 2026",
+          "Poster": "trangchu/images/anh12.png",
+          "NgayGioBatDau": "2027-12-13T11:00:00.000Z",
+          "DiaDiem": "Terrassa, 2nd Floor",
+          "TenLoai": "Thể thao",
+          "GiaKhoiDiem": "150000.00"
+        },
+        {
+          "MaChuongTrinh": 14,
+          "TenChuongTrinh": "Lớp Học Làm Vòng Hoa Giáng Sinh",
+          "Poster": "trangchu/images/anh17.png",
+          "NgayGioBatDau": "2027-12-30T02:00:00.000Z",
+          "DiaDiem": "Hồ Chí Minh",
+          "TenLoai": "Thể thao",
+          "GiaKhoiDiem": "550000.00"
+        },
+        {
+          "MaChuongTrinh": 17,
+          "TenChuongTrinh": "Vở Kịch Bổ Lạc - VẤN VƠI TRÁNH VẠNG",
+          "Poster": "trangchu/images/anh20.png",
+          "NgayGioBatDau": "2027-12-30T12:00:00.000Z",
+          "DiaDiem": "Hà Nội",
+          "TenLoai": "Sân khấu",
+          "GiaKhoiDiem": "250000.00"
+        },
+        {
+          "MaChuongTrinh": 4,
+          "TenChuongTrinh": "Mơ Màng Show",
+          "Poster": "trangchu/images/anh4.png",
+          "NgayGioBatDau": "2027-12-31T12:30:00.000Z",
+          "DiaDiem": "Cung Thể Thao Quần Ngựa",
+          "TenLoai": "Nhạc sống",
+          "GiaKhoiDiem": "450000.00"
+        },
+        {
+          "MaChuongTrinh": 18,
+          "TenChuongTrinh": "Biểu Diễn Rạp Khấn Quang Đô - Red Scarf Theatre",
+          "Poster": "trangchu/images/anh21.png",
+          "NgayGioBatDau": "2028-01-05T12:30:00.000Z",
+          "DiaDiem": "Hà Nội",
+          "TenLoai": "Sân khấu",
+          "GiaKhoiDiem": "300000.00"
+        },
+        {
+          "MaChuongTrinh": 19,
+          "TenChuongTrinh": "Khóa Học Trang Trí Bánh Nghệ Thuật",
+          "Poster": "trangchu/images/anh22.png",
+          "NgayGioBatDau": "2028-01-10T03:00:00.000Z",
+          "DiaDiem": "Hồ Chí Minh",
+          "TenLoai": "Khác",
+          "GiaKhoiDiem": "800000.00"
+        },
+        {
+          "MaChuongTrinh": 20,
+          "TenChuongTrinh": "Triển Lãm SUBICHA Merchandise Collection",
+          "Poster": "trangchu/images/anh23.png",
+          "NgayGioBatDau": "2028-01-12T02:00:00.000Z",
+          "DiaDiem": "Hồ Chí Minh",
+          "TenLoai": "Thể thao",
+          "GiaKhoiDiem": "50000.00"
+        },
+        {
+          "MaChuongTrinh": 15,
+          "TenChuongTrinh": "Trải Nghiệm Làm Nến Thơm Trang Trí",
+          "Poster": "trangchu/images/anh18.png",
+          "NgayGioBatDau": "2028-01-15T03:00:00.000Z",
+          "DiaDiem": "Hồ Chí Minh",
+          "TenLoai": "Thể thao",
+          "GiaKhoiDiem": "450000.00"
+        },
+        {
+          "MaChuongTrinh": 21,
+          "TenChuongTrinh": "Lớp Học Làm Bánh Moss Cake Trang Trí Hoa",
+          "Poster": "trangchu/images/anh24.png",
+          "NgayGioBatDau": "2028-01-18T07:00:00.000Z",
+          "DiaDiem": "Đà Lạt",
+          "TenLoai": "Thể thao",
+          "GiaKhoiDiem": "600000.00"
+        },
+        {
+          "MaChuongTrinh": 16,
+          "TenChuongTrinh": "Chiếu Phim Kịch Thiếu Nhi - Phiêu Lưu Vương Quốc Tâm Hồn",
+          "Poster": "trangchu/images/anh19.png",
+          "NgayGioBatDau": "2028-01-20T12:30:00.000Z",
+          "DiaDiem": "Hà Nội",
+          "TenLoai": "Sân khấu",
+          "GiaKhoiDiem": "150000.00"
+        },
+        {
+          "MaChuongTrinh": 22,
+          "TenChuongTrinh": "Tour Tham Quan Vườn Hoa Sen Đà Lạt",
+          "Poster": "trangchu/images/anh25.png",
+          "NgayGioBatDau": "2028-02-01T01:00:00.000Z",
+          "DiaDiem": "Đà Lạt",
+          "TenLoai": "Khác",
+          "GiaKhoiDiem": "100000.00"
+        }
+      ]
+    },
+    {
+      "id": "TC-EVT-002",
+      "name": "Tim kiem tu khoa hop le",
+      "passed": true,
+      "status": 200,
+      "expectedStatus": 200,
+      "body": [
+        {
+          "MaChuongTrinh": 10,
+          "TenChuongTrinh": "NHÀ XƯỞNG RỒNG Fan Meeting",
+          "Poster": "trangchu/images/anh13.png",
+          "NgayGioBatDau": "2027-11-11T11:30:00.000Z",
+          "DiaDiem": "Yonsei University, Seoul",
+          "TenLoai": "Nhạc sống",
+          "GiaKhoiDiem": "390000.00"
+        },
+        {
+          "MaChuongTrinh": 3,
+          "TenChuongTrinh": "Workshop Làm Nến Thơm",
+          "Poster": "trangchu/images/anh3.png",
+          "NgayGioBatDau": "2027-11-20T02:00:00.000Z",
+          "DiaDiem": "The Craft House",
+          "TenLoai": "Thể thao",
+          "GiaKhoiDiem": "500000.00"
+        },
+        {
+          "MaChuongTrinh": 12,
+          "TenChuongTrinh": "TRIỂN LÃM NGHỆ THUẬT CÔNG NGHỆ METASHOW",
+          "Poster": "trangchu/images/anh15.png",
+          "NgayGioBatDau": "2027-11-20T03:00:00.000Z",
+          "DiaDiem": "Lầu 4, 10 Mai Chí Thọ",
+          "TenLoai": "Thể thao",
+          "GiaKhoiDiem": "250000.00"
+        },
+        {
+          "MaChuongTrinh": 5,
+          "TenChuongTrinh": "K-POP SUPER CONCERT 2026",
+          "Poster": "trangchu/images/anh11.png",
+          "NgayGioBatDau": "2027-11-22T11:00:00.000Z",
+          "DiaDiem": "Vạn Phúc City, TP.HCM",
+          "TenLoai": "Nhạc sống",
+          "GiaKhoiDiem": "1500000.00"
+        },
+        {
+          "MaChuongTrinh": 6,
+          "TenChuongTrinh": "GS25 MUSIC FESTIVAL 2026",
+          "Poster": "trangchu/images/anh8.png",
+          "NgayGioBatDau": "2027-11-22T12:00:00.000Z",
+          "DiaDiem": "Công Viên Sáng Tạo",
+          "TenLoai": "Nhạc sống",
+          "GiaKhoiDiem": "400000.00"
+        },
+        {
+          "MaChuongTrinh": 11,
+          "TenChuongTrinh": "JSOLL OEOE The First Mini Album Showcase",
+          "Poster": "trangchu/images/anh14.png",
+          "NgayGioBatDau": "2027-11-25T12:00:00.000Z",
+          "DiaDiem": "TP.HCM",
+          "TenLoai": "Nhạc sống",
+          "GiaKhoiDiem": "200000.00"
+        },
+        {
+          "MaChuongTrinh": 7,
+          "TenChuongTrinh": "The Week of MICHELIN STARRED CHEFS",
+          "Poster": "trangchu/images/anh9.png",
+          "NgayGioBatDau": "2027-11-26T11:30:00.000Z",
+          "DiaDiem": "LA VELA SAIGON HOTEL",
+          "TenLoai": "Thể thao",
+          "GiaKhoiDiem": "5000000.00"
+        },
+        {
+          "MaChuongTrinh": 8,
+          "TenChuongTrinh": "HÔN NHÂN NÀY GIỮ (Kịch Thái Dương)",
+          "Poster": "trangchu/images/anh10.png",
+          "NgayGioBatDau": "2027-11-28T13:00:00.000Z",
+          "DiaDiem": "Nhà Hát Kịch Idecaf",
+          "TenLoai": "Sân khấu",
+          "GiaKhoiDiem": "350000.00"
+        },
+        {
+          "MaChuongTrinh": 13,
+          "TenChuongTrinh": "CAPTAIN BOY MINI CONCERT MẶT CHẠM MẶT",
+          "Poster": "trangchu/images/anh16.png",
+          "NgayGioBatDau": "2027-11-29T13:00:00.000Z",
+          "DiaDiem": "Nguyễn Du Stadium",
+          "TenLoai": "Nhạc sống",
+          "GiaKhoiDiem": "300000.00"
+        },
+        {
+          "MaChuongTrinh": 9,
+          "TenChuongTrinh": "SAIGON SAKE FEST 2026",
+          "Poster": "trangchu/images/anh12.png",
+          "NgayGioBatDau": "2027-12-13T11:00:00.000Z",
+          "DiaDiem": "Terrassa, 2nd Floor",
+          "TenLoai": "Thể thao",
+          "GiaKhoiDiem": "150000.00"
+        },
+        {
+          "MaChuongTrinh": 14,
+          "TenChuongTrinh": "Lớp Học Làm Vòng Hoa Giáng Sinh",
+          "Poster": "trangchu/images/anh17.png",
+          "NgayGioBatDau": "2027-12-30T02:00:00.000Z",
+          "DiaDiem": "Hồ Chí Minh",
+          "TenLoai": "Thể thao",
+          "GiaKhoiDiem": "550000.00"
+        },
+        {
+          "MaChuongTrinh": 17,
+          "TenChuongTrinh": "Vở Kịch Bổ Lạc - VẤN VƠI TRÁNH VẠNG",
+          "Poster": "trangchu/images/anh20.png",
+          "NgayGioBatDau": "2027-12-30T12:00:00.000Z",
+          "DiaDiem": "Hà Nội",
+          "TenLoai": "Sân khấu",
+          "GiaKhoiDiem": "250000.00"
+        },
+        {
+          "MaChuongTrinh": 4,
+          "TenChuongTrinh": "Mơ Màng Show",
+          "Poster": "trangchu/images/anh4.png",
+          "NgayGioBatDau": "2027-12-31T12:30:00.000Z",
+          "DiaDiem": "Cung Thể Thao Quần Ngựa",
+          "TenLoai": "Nhạc sống",
+          "GiaKhoiDiem": "450000.00"
+        },
+        {
+          "MaChuongTrinh": 18,
+          "TenChuongTrinh": "Biểu Diễn Rạp Khấn Quang Đô - Red Scarf Theatre",
+          "Poster": "trangchu/images/anh21.png",
+          "NgayGioBatDau": "2028-01-05T12:30:00.000Z",
+          "DiaDiem": "Hà Nội",
+          "TenLoai": "Sân khấu",
+          "GiaKhoiDiem": "300000.00"
+        },
+        {
+          "MaChuongTrinh": 19,
+          "TenChuongTrinh": "Khóa Học Trang Trí Bánh Nghệ Thuật",
+          "Poster": "trangchu/images/anh22.png",
+          "NgayGioBatDau": "2028-01-10T03:00:00.000Z",
+          "DiaDiem": "Hồ Chí Minh",
+          "TenLoai": "Khác",
+          "GiaKhoiDiem": "800000.00"
+        },
+        {
+          "MaChuongTrinh": 20,
+          "TenChuongTrinh": "Triển Lãm SUBICHA Merchandise Collection",
+          "Poster": "trangchu/images/anh23.png",
+          "NgayGioBatDau": "2028-01-12T02:00:00.000Z",
+          "DiaDiem": "Hồ Chí Minh",
+          "TenLoai": "Thể thao",
+          "GiaKhoiDiem": "50000.00"
+        },
+        {
+          "MaChuongTrinh": 15,
+          "TenChuongTrinh": "Trải Nghiệm Làm Nến Thơm Trang Trí",
+          "Poster": "trangchu/images/anh18.png",
+          "NgayGioBatDau": "2028-01-15T03:00:00.000Z",
+          "DiaDiem": "Hồ Chí Minh",
+          "TenLoai": "Thể thao",
+          "GiaKhoiDiem": "450000.00"
+        },
+        {
+          "MaChuongTrinh": 21,
+          "TenChuongTrinh": "Lớp Học Làm Bánh Moss Cake Trang Trí Hoa",
+          "Poster": "trangchu/images/anh24.png",
+          "NgayGioBatDau": "2028-01-18T07:00:00.000Z",
+          "DiaDiem": "Đà Lạt",
+          "TenLoai": "Thể thao",
+          "GiaKhoiDiem": "600000.00"
+        },
+        {
+          "MaChuongTrinh": 16,
+          "TenChuongTrinh": "Chiếu Phim Kịch Thiếu Nhi - Phiêu Lưu Vương Quốc Tâm Hồn",
+          "Poster": "trangchu/images/anh19.png",
+          "NgayGioBatDau": "2028-01-20T12:30:00.000Z",
+          "DiaDiem": "Hà Nội",
+          "TenLoai": "Sân khấu",
+          "GiaKhoiDiem": "150000.00"
+        },
+        {
+          "MaChuongTrinh": 22,
+          "TenChuongTrinh": "Tour Tham Quan Vườn Hoa Sen Đà Lạt",
+          "Poster": "trangchu/images/anh25.png",
+          "NgayGioBatDau": "2028-02-01T01:00:00.000Z",
+          "DiaDiem": "Đà Lạt",
+          "TenLoai": "Khác",
+          "GiaKhoiDiem": "100000.00"
+        }
+      ]
+    },
+    {
+      "id": "TC-EVT-003",
+      "name": "Tim kiem tu khoa khong co ket qua",
+      "passed": true,
+      "status": 200,
+      "expectedStatus": 200,
+      "body": []
+    },
+    {
+      "id": "TC-EVT-004",
+      "name": "Loc theo danh muc category=1",
+      "passed": true,
+      "status": 200,
+      "expectedStatus": 200,
+      "body": [
+        {
+          "MaChuongTrinh": 10,
+          "TenChuongTrinh": "NHÀ XƯỞNG RỒNG Fan Meeting",
+          "Poster": "trangchu/images/anh13.png",
+          "NgayGioBatDau": "2027-11-11T11:30:00.000Z",
+          "DiaDiem": "Yonsei University, Seoul",
+          "TenLoai": "Nhạc sống",
+          "GiaKhoiDiem": "390000.00"
+        },
+        {
+          "MaChuongTrinh": 5,
+          "TenChuongTrinh": "K-POP SUPER CONCERT 2026",
+          "Poster": "trangchu/images/anh11.png",
+          "NgayGioBatDau": "2027-11-22T11:00:00.000Z",
+          "DiaDiem": "Vạn Phúc City, TP.HCM",
+          "TenLoai": "Nhạc sống",
+          "GiaKhoiDiem": "1500000.00"
+        },
+        {
+          "MaChuongTrinh": 6,
+          "TenChuongTrinh": "GS25 MUSIC FESTIVAL 2026",
+          "Poster": "trangchu/images/anh8.png",
+          "NgayGioBatDau": "2027-11-22T12:00:00.000Z",
+          "DiaDiem": "Công Viên Sáng Tạo",
+          "TenLoai": "Nhạc sống",
+          "GiaKhoiDiem": "400000.00"
+        },
+        {
+          "MaChuongTrinh": 11,
+          "TenChuongTrinh": "JSOLL OEOE The First Mini Album Showcase",
+          "Poster": "trangchu/images/anh14.png",
+          "NgayGioBatDau": "2027-11-25T12:00:00.000Z",
+          "DiaDiem": "TP.HCM",
+          "TenLoai": "Nhạc sống",
+          "GiaKhoiDiem": "200000.00"
+        },
+        {
+          "MaChuongTrinh": 13,
+          "TenChuongTrinh": "CAPTAIN BOY MINI CONCERT MẶT CHẠM MẶT",
+          "Poster": "trangchu/images/anh16.png",
+          "NgayGioBatDau": "2027-11-29T13:00:00.000Z",
+          "DiaDiem": "Nguyễn Du Stadium",
+          "TenLoai": "Nhạc sống",
+          "GiaKhoiDiem": "300000.00"
+        },
+        {
+          "MaChuongTrinh": 4,
+          "TenChuongTrinh": "Mơ Màng Show",
+          "Poster": "trangchu/images/anh4.png",
+          "NgayGioBatDau": "2027-12-31T12:30:00.000Z",
+          "DiaDiem": "Cung Thể Thao Quần Ngựa",
+          "TenLoai": "Nhạc sống",
+          "GiaKhoiDiem": "450000.00"
+        },
+        {
+          "MaChuongTrinh": 1,
+          "TenChuongTrinh": "Hà Anh Tuấn - Chân Trời Rực Rỡ",
+          "Poster": "trangchu/images/anh1.png",
+          "NgayGioBatDau": "2028-12-24T13:00:00.000Z",
+          "DiaDiem": "Sân Lễ Hội Đền Hùng",
+          "TenLoai": "Nhạc sống",
+          "GiaKhoiDiem": "1000000.00"
+        }
+      ]
+    },
+    {
+      "id": "TC-EVT-005",
+      "name": "Loc theo khoang ngay hop le",
+      "passed": true,
+      "status": 200,
+      "expectedStatus": 200,
+      "body": [
+        {
+          "MaChuongTrinh": 10,
+          "TenChuongTrinh": "NHÀ XƯỞNG RỒNG Fan Meeting",
+          "Poster": "trangchu/images/anh13.png",
+          "NgayGioBatDau": "2027-11-11T11:30:00.000Z",
+          "DiaDiem": "Yonsei University, Seoul",
+          "TenLoai": "Nhạc sống",
+          "GiaKhoiDiem": "390000.00"
+        },
+        {
+          "MaChuongTrinh": 3,
+          "TenChuongTrinh": "Workshop Làm Nến Thơm",
+          "Poster": "trangchu/images/anh3.png",
+          "NgayGioBatDau": "2027-11-20T02:00:00.000Z",
+          "DiaDiem": "The Craft House",
+          "TenLoai": "Thể thao",
+          "GiaKhoiDiem": "500000.00"
+        },
+        {
+          "MaChuongTrinh": 12,
+          "TenChuongTrinh": "TRIỂN LÃM NGHỆ THUẬT CÔNG NGHỆ METASHOW",
+          "Poster": "trangchu/images/anh15.png",
+          "NgayGioBatDau": "2027-11-20T03:00:00.000Z",
+          "DiaDiem": "Lầu 4, 10 Mai Chí Thọ",
+          "TenLoai": "Thể thao",
+          "GiaKhoiDiem": "250000.00"
+        },
+        {
+          "MaChuongTrinh": 5,
+          "TenChuongTrinh": "K-POP SUPER CONCERT 2026",
+          "Poster": "trangchu/images/anh11.png",
+          "NgayGioBatDau": "2027-11-22T11:00:00.000Z",
+          "DiaDiem": "Vạn Phúc City, TP.HCM",
+          "TenLoai": "Nhạc sống",
+          "GiaKhoiDiem": "1500000.00"
+        },
+        {
+          "MaChuongTrinh": 6,
+          "TenChuongTrinh": "GS25 MUSIC FESTIVAL 2026",
+          "Poster": "trangchu/images/anh8.png",
+          "NgayGioBatDau": "2027-11-22T12:00:00.000Z",
+          "DiaDiem": "Công Viên Sáng Tạo",
+          "TenLoai": "Nhạc sống",
+          "GiaKhoiDiem": "400000.00"
+        },
+        {
+          "MaChuongTrinh": 11,
+          "TenChuongTrinh": "JSOLL OEOE The First Mini Album Showcase",
+          "Poster": "trangchu/images/anh14.png",
+          "NgayGioBatDau": "2027-11-25T12:00:00.000Z",
+          "DiaDiem": "TP.HCM",
+          "TenLoai": "Nhạc sống",
+          "GiaKhoiDiem": "200000.00"
+        },
+        {
+          "MaChuongTrinh": 7,
+          "TenChuongTrinh": "The Week of MICHELIN STARRED CHEFS",
+          "Poster": "trangchu/images/anh9.png",
+          "NgayGioBatDau": "2027-11-26T11:30:00.000Z",
+          "DiaDiem": "LA VELA SAIGON HOTEL",
+          "TenLoai": "Thể thao",
+          "GiaKhoiDiem": "5000000.00"
+        },
+        {
+          "MaChuongTrinh": 8,
+          "TenChuongTrinh": "HÔN NHÂN NÀY GIỮ (Kịch Thái Dương)",
+          "Poster": "trangchu/images/anh10.png",
+          "NgayGioBatDau": "2027-11-28T13:00:00.000Z",
+          "DiaDiem": "Nhà Hát Kịch Idecaf",
+          "TenLoai": "Sân khấu",
+          "GiaKhoiDiem": "350000.00"
+        },
+        {
+          "MaChuongTrinh": 13,
+          "TenChuongTrinh": "CAPTAIN BOY MINI CONCERT MẶT CHẠM MẶT",
+          "Poster": "trangchu/images/anh16.png",
+          "NgayGioBatDau": "2027-11-29T13:00:00.000Z",
+          "DiaDiem": "Nguyễn Du Stadium",
+          "TenLoai": "Nhạc sống",
+          "GiaKhoiDiem": "300000.00"
+        },
+        {
+          "MaChuongTrinh": 9,
+          "TenChuongTrinh": "SAIGON SAKE FEST 2026",
+          "Poster": "trangchu/images/anh12.png",
+          "NgayGioBatDau": "2027-12-13T11:00:00.000Z",
+          "DiaDiem": "Terrassa, 2nd Floor",
+          "TenLoai": "Thể thao",
+          "GiaKhoiDiem": "150000.00"
+        },
+        {
+          "MaChuongTrinh": 14,
+          "TenChuongTrinh": "Lớp Học Làm Vòng Hoa Giáng Sinh",
+          "Poster": "trangchu/images/anh17.png",
+          "NgayGioBatDau": "2027-12-30T02:00:00.000Z",
+          "DiaDiem": "Hồ Chí Minh",
+          "TenLoai": "Thể thao",
+          "GiaKhoiDiem": "550000.00"
+        },
+        {
+          "MaChuongTrinh": 17,
+          "TenChuongTrinh": "Vở Kịch Bổ Lạc - VẤN VƠI TRÁNH VẠNG",
+          "Poster": "trangchu/images/anh20.png",
+          "NgayGioBatDau": "2027-12-30T12:00:00.000Z",
+          "DiaDiem": "Hà Nội",
+          "TenLoai": "Sân khấu",
+          "GiaKhoiDiem": "250000.00"
+        },
+        {
+          "MaChuongTrinh": 4,
+          "TenChuongTrinh": "Mơ Màng Show",
+          "Poster": "trangchu/images/anh4.png",
+          "NgayGioBatDau": "2027-12-31T12:30:00.000Z",
+          "DiaDiem": "Cung Thể Thao Quần Ngựa",
+          "TenLoai": "Nhạc sống",
+          "GiaKhoiDiem": "450000.00"
+        },
+        {
+          "MaChuongTrinh": 18,
+          "TenChuongTrinh": "Biểu Diễn Rạp Khấn Quang Đô - Red Scarf Theatre",
+          "Poster": "trangchu/images/anh21.png",
+          "NgayGioBatDau": "2028-01-05T12:30:00.000Z",
+          "DiaDiem": "Hà Nội",
+          "TenLoai": "Sân khấu",
+          "GiaKhoiDiem": "300000.00"
+        },
+        {
+          "MaChuongTrinh": 19,
+          "TenChuongTrinh": "Khóa Học Trang Trí Bánh Nghệ Thuật",
+          "Poster": "trangchu/images/anh22.png",
+          "NgayGioBatDau": "2028-01-10T03:00:00.000Z",
+          "DiaDiem": "Hồ Chí Minh",
+          "TenLoai": "Khác",
+          "GiaKhoiDiem": "800000.00"
+        },
+        {
+          "MaChuongTrinh": 20,
+          "TenChuongTrinh": "Triển Lãm SUBICHA Merchandise Collection",
+          "Poster": "trangchu/images/anh23.png",
+          "NgayGioBatDau": "2028-01-12T02:00:00.000Z",
+          "DiaDiem": "Hồ Chí Minh",
+          "TenLoai": "Thể thao",
+          "GiaKhoiDiem": "50000.00"
+        },
+        {
+          "MaChuongTrinh": 15,
+          "TenChuongTrinh": "Trải Nghiệm Làm Nến Thơm Trang Trí",
+          "Poster": "trangchu/images/anh18.png",
+          "NgayGioBatDau": "2028-01-15T03:00:00.000Z",
+          "DiaDiem": "Hồ Chí Minh",
+          "TenLoai": "Thể thao",
+          "GiaKhoiDiem": "450000.00"
+        },
+        {
+          "MaChuongTrinh": 21,
+          "TenChuongTrinh": "Lớp Học Làm Bánh Moss Cake Trang Trí Hoa",
+          "Poster": "trangchu/images/anh24.png",
+          "NgayGioBatDau": "2028-01-18T07:00:00.000Z",
+          "DiaDiem": "Đà Lạt",
+          "TenLoai": "Thể thao",
+          "GiaKhoiDiem": "600000.00"
+        },
+        {
+          "MaChuongTrinh": 16,
+          "TenChuongTrinh": "Chiếu Phim Kịch Thiếu Nhi - Phiêu Lưu Vương Quốc Tâm Hồn",
+          "Poster": "trangchu/images/anh19.png",
+          "NgayGioBatDau": "2028-01-20T12:30:00.000Z",
+          "DiaDiem": "Hà Nội",
+          "TenLoai": "Sân khấu",
+          "GiaKhoiDiem": "150000.00"
+        },
+        {
+          "MaChuongTrinh": 22,
+          "TenChuongTrinh": "Tour Tham Quan Vườn Hoa Sen Đà Lạt",
+          "Poster": "trangchu/images/anh25.png",
+          "NgayGioBatDau": "2028-02-01T01:00:00.000Z",
+          "DiaDiem": "Đà Lạt",
+          "TenLoai": "Khác",
+          "GiaKhoiDiem": "100000.00"
+        }
+      ]
+    },
+    {
+      "id": "TC-EVT-006",
+      "name": "Loc dia diem Ho Chi Minh (multi-variant)",
+      "passed": true,
+      "status": 200,
+      "expectedStatus": 200,
+      "body": [
+        {
+          "MaChuongTrinh": 14,
+          "TenChuongTrinh": "Lớp Học Làm Vòng Hoa Giáng Sinh",
+          "Poster": "trangchu/images/anh17.png",
+          "NgayGioBatDau": "2027-12-30T02:00:00.000Z",
+          "DiaDiem": "Hồ Chí Minh",
+          "TenLoai": "Thể thao",
+          "GiaKhoiDiem": "550000.00"
+        },
+        {
+          "MaChuongTrinh": 19,
+          "TenChuongTrinh": "Khóa Học Trang Trí Bánh Nghệ Thuật",
+          "Poster": "trangchu/images/anh22.png",
+          "NgayGioBatDau": "2028-01-10T03:00:00.000Z",
+          "DiaDiem": "Hồ Chí Minh",
+          "TenLoai": "Khác",
+          "GiaKhoiDiem": "800000.00"
+        },
+        {
+          "MaChuongTrinh": 20,
+          "TenChuongTrinh": "Triển Lãm SUBICHA Merchandise Collection",
+          "Poster": "trangchu/images/anh23.png",
+          "NgayGioBatDau": "2028-01-12T02:00:00.000Z",
+          "DiaDiem": "Hồ Chí Minh",
+          "TenLoai": "Thể thao",
+          "GiaKhoiDiem": "50000.00"
+        },
+        {
+          "MaChuongTrinh": 15,
+          "TenChuongTrinh": "Trải Nghiệm Làm Nến Thơm Trang Trí",
+          "Poster": "trangchu/images/anh18.png",
+          "NgayGioBatDau": "2028-01-15T03:00:00.000Z",
+          "DiaDiem": "Hồ Chí Minh",
+          "TenLoai": "Thể thao",
+          "GiaKhoiDiem": "450000.00"
+        },
+        {
+          "MaChuongTrinh": 23,
+          "TenChuongTrinh": "Trải Nghiệm Làm Nước Hoa Handmade",
+          "Poster": "trangchu/images/anh26.png",
+          "NgayGioBatDau": "2028-02-14T03:00:00.000Z",
+          "DiaDiem": "Hồ Chí Minh",
+          "TenLoai": "Khác",
+          "GiaKhoiDiem": "500000.00"
+        }
+      ]
+    },
+    {
+      "id": "TC-EVT-007",
+      "name": "Loc Toan quoc (khong ap dung filter)",
+      "passed": true,
+      "status": 200,
+      "expectedStatus": 200,
+      "body": []
+    },
+    {
+      "id": "TC-EVT-008",
+      "name": "Gioi han ket qua limit=5",
+      "passed": true,
+      "status": 200,
+      "expectedStatus": 200,
+      "body": [
+        {
+          "MaChuongTrinh": 10,
+          "TenChuongTrinh": "NHÀ XƯỞNG RỒNG Fan Meeting",
+          "Poster": "trangchu/images/anh13.png",
+          "NgayGioBatDau": "2027-11-11T11:30:00.000Z",
+          "DiaDiem": "Yonsei University, Seoul",
+          "TenLoai": "Nhạc sống",
+          "GiaKhoiDiem": "390000.00"
+        },
+        {
+          "MaChuongTrinh": 3,
+          "TenChuongTrinh": "Workshop Làm Nến Thơm",
+          "Poster": "trangchu/images/anh3.png",
+          "NgayGioBatDau": "2027-11-20T02:00:00.000Z",
+          "DiaDiem": "The Craft House",
+          "TenLoai": "Thể thao",
+          "GiaKhoiDiem": "500000.00"
+        },
+        {
+          "MaChuongTrinh": 12,
+          "TenChuongTrinh": "TRIỂN LÃM NGHỆ THUẬT CÔNG NGHỆ METASHOW",
+          "Poster": "trangchu/images/anh15.png",
+          "NgayGioBatDau": "2027-11-20T03:00:00.000Z",
+          "DiaDiem": "Lầu 4, 10 Mai Chí Thọ",
+          "TenLoai": "Thể thao",
+          "GiaKhoiDiem": "250000.00"
+        },
+        {
+          "MaChuongTrinh": 5,
+          "TenChuongTrinh": "K-POP SUPER CONCERT 2026",
+          "Poster": "trangchu/images/anh11.png",
+          "NgayGioBatDau": "2027-11-22T11:00:00.000Z",
+          "DiaDiem": "Vạn Phúc City, TP.HCM",
+          "TenLoai": "Nhạc sống",
+          "GiaKhoiDiem": "1500000.00"
+        },
+        {
+          "MaChuongTrinh": 6,
+          "TenChuongTrinh": "GS25 MUSIC FESTIVAL 2026",
+          "Poster": "trangchu/images/anh8.png",
+          "NgayGioBatDau": "2027-11-22T12:00:00.000Z",
+          "DiaDiem": "Công Viên Sáng Tạo",
+          "TenLoai": "Nhạc sống",
+          "GiaKhoiDiem": "400000.00"
+        }
+      ]
+    },
+    {
+      "id": "TC-EVT-009",
+      "name": "Chi tiet su kien ID=1",
+      "passed": true,
+      "status": 200,
+      "expectedStatus": 200,
+      "body": {
+        "MaChuongTrinh": 1,
+        "TenChuongTrinh": "Hà Anh Tuấn - Chân Trời Rực Rỡ",
+        "Slug": "ha-anh-tuan",
+        "MoTa": "Đêm nhạc huyền thoại.",
+        "NgayGioBatDau": "2028-12-24T13:00:00.000Z",
+        "DiaDiem": "Sân Lễ Hội Đền Hùng",
+        "Poster": "trangchu/images/anh1.png",
+        "AnhBia": "trangchu/images/anh1.png",
+        "DanhSachNgheSi": null,
+        "TrangThai": "DangBan",
+        "IsNoiBat": {
+          "type": "Buffer",
+          "data": [
+            0
+          ]
+        },
+        "DonViToChucMaDonVi": 1,
+        "LoaiChuongTrinhMaLoai": 1,
+        "NguoiKiemDuyetID": null,
+        "NguoiTaoChuongTrinhID": null,
+        "TenDonVi": "Viet Vision",
+        "GioiThieu": "Nhà tổ chức concert hàng đầu Việt Nam."
+      }
+    },
+    {
+      "id": "TC-EVT-010",
+      "name": "Chi tiet su kien khong ton tai --> null (BUG-004)",
+      "passed": true,
+      "status": 200,
+      "expectedStatus": 200,
+      "body": null
+    },
+    {
+      "id": "TC-EVT-011",
+      "name": "Lay ve su kien ID=1",
+      "passed": true,
+      "status": 200,
+      "expectedStatus": 200,
+      "body": [
+        {
+          "MaLoaiCho": 1,
+          "TenLoaiCho": "VVIP",
+          "GiaVe": "5000000.00",
+          "SoLuongCho": 50,
+          "SoChoDaBan": 0,
+          "MoTa": "Khu vực gần sân khấu nhất.",
+          "MauSac": null,
+          "SoDoChoNgoiMaSoDo": 1
+        },
+        {
+          "MaLoaiCho": 2,
+          "TenLoaiCho": "GA",
+          "GiaVe": "1000000.00",
+          "SoLuongCho": 5000,
+          "SoChoDaBan": 0,
+          "MoTa": "Khu vực đứng tự do.",
+          "MauSac": null,
+          "SoDoChoNgoiMaSoDo": 1
+        }
+      ]
+    },
+    {
+      "id": "TC-EVT-012",
+      "name": "Lay ve su kien khong ton tai --> []",
+      "passed": true,
+      "status": 200,
+      "expectedStatus": 200,
+      "body": []
+    },
+    {
+      "id": "TC-ORD-001",
+      "name": "Khoi tao don hang thanh cong",
+      "passed": 1,
+      "status": 200,
+      "expectedStatus": 200,
+      "body": {
+        "success": true,
+        "message": "Đơn hàng đã được khởi tạo và giữ chỗ.",
+        "order": {
+          "order_id": 1,
+          "code": "ORD25976193",
+          "total": 100000
+        }
+      }
+    },
+    {
+      "id": "TC-ORD-002",
+      "name": "Khoi tao don hang -- thieu user_id",
+      "passed": true,
+      "status": 400,
+      "expectedStatus": 400,
+      "body": {
+        "success": false,
+        "message": "Thiếu thông tin người dùng hoặc vé."
+      }
+    },
+    {
+      "id": "TC-ORD-003",
+      "name": "Khoi tao don hang -- mang ve rong",
+      "passed": true,
+      "status": 400,
+      "expectedStatus": 400,
+      "body": {
+        "success": false,
+        "message": "Thiếu thông tin người dùng hoặc vé."
+      }
+    },
+    {
+      "id": "TC-ORD-004",
+      "name": "Cap nhat trang thai don hang --> Huy",
+      "passed": true,
+      "status": 200,
+      "expectedStatus": 200,
+      "body": {
+        "success": true,
+        "message": "Đơn hàng 1 đã được chuyển sang trạng thái Huy."
+      }
+    },
+    {
+      "id": "TC-ORD-005",
+      "name": "Cap nhat trang thai khong hop le",
+      "passed": true,
+      "status": 400,
+      "expectedStatus": 400,
+      "body": {
+        "success": false,
+        "message": "Trạng thái cập nhật không hợp lệ."
+      }
+    },
+    {
+      "id": "TC-ORD-006",
+      "name": "Cap nhat don khong ton tai --> 404",
+      "passed": true,
+      "status": 404,
+      "expectedStatus": 404,
+      "body": {
+        "success": false,
+        "message": "Không tìm thấy đơn hàng."
+      }
+    },
+    {
+      "id": "TC-ORD-007",
+      "name": "Lay danh sach don hang cua user",
+      "passed": true,
+      "status": 200,
+      "expectedStatus": 200,
+      "body": {
+        "success": true,
+        "orders": [
+          {
+            "MaDonHang": 1,
+            "MaDonHangCode": "ORD25976193",
+            "TongTien": "100000.00",
+            "TrangThaiDonHang": "Huy",
+            "NgayMua": "2026-10-30T02:06:16.000Z",
+            "TenChuongTrinh": "Hà Anh Tuấn - Chân Trời Rực Rỡ",
+            "NgayGioBatDau": "2028-12-24T13:00:00.000Z",
+            "DiaDiem": "Sân Lễ Hội Đền Hùng",
+            "Poster": "trangchu/images/anh1.png"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TC-ORD-008",
+      "name": "Lay don hang loc theo trang thai DaThanhToan",
+      "passed": true,
+      "status": 200,
+      "expectedStatus": 200,
+      "body": {
+        "success": true,
+        "orders": []
+      }
+    },
+    {
+      "id": "TC-ORD-009",
+      "name": "Lay ve con theo ma don hang code",
+      "passed": true,
+      "status": 200,
+      "expectedStatus": 200,
+      "body": {
+        "success": true,
+        "tickets": [
+          {
+            "MaTokenQR": "TICKET-ORD25976193-1-0-4d492ea6",
+            "TenLoaiCho": "VVIP",
+            "GiaVe": "5000000.00",
+            "MaDonHangCode": "ORD25976193"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TC-PAY-001",
+      "name": "Lay danh sach phuong thuc thanh toan",
+      "passed": true,
+      "status": 200,
+      "expectedStatus": 200,
+      "body": [
+        {
+          "MaPhuongThuc": 1,
+          "TenPhuongThuc": "VNPay/Ứng dụng ngân hàng",
+          "MaCode": "VNPAY"
+        },
+        {
+          "MaPhuongThuc": 2,
+          "TenPhuongThuc": "ShopeePay",
+          "MaCode": "SHOPEEPAY"
+        },
+        {
+          "MaPhuongThuc": 3,
+          "TenPhuongThuc": "ZaloPay",
+          "MaCode": "ZALOPAY"
+        }
+      ]
+    },
+    {
+      "id": "TC-PAY-002",
+      "name": "Ghi nhan thanh toan thanh cong",
+      "passed": 1,
+      "status": 200,
+      "expectedStatus": 200,
+      "body": {
+        "success": true,
+        "message": "Đã lưu bản ghi thanh toán, đang chờ xác nhận từ Admin.",
+        "payment_id": 1
+      }
+    },
+    {
+      "id": "TC-PAY-003",
+      "name": "Ghi nhan thanh toan -- tu tao MaGiaoDich",
+      "passed": true,
+      "status": 200,
+      "expectedStatus": 200,
+      "body": {
+        "success": true,
+        "message": "Đã lưu bản ghi thanh toán, đang chờ xác nhận từ Admin.",
+        "payment_id": 2
+      }
+    },
+    {
+      "id": "TC-ADMUSER-001",
+      "name": "Lay danh sach nguoi dung (Admin)",
+      "passed": true,
+      "status": 200,
+      "expectedStatus": 200,
+      "body": {
+        "success": true,
+        "users": [
+          {
+            "id": 4,
+            "HoTen": "Nguyen Van B",
+            "SoDienThoai": null,
+            "Email": "testuser2_1793325966825@gmail.com",
+            "NgaySinh": null,
+            "GioiTinh": null,
+            "NgayTao": "2026-10-30T02:06:07.000Z",
+            "TrangThaiXacThuc": {
+              "type": "Buffer",
+              "data": [
+                1
+              ]
+            }
+          },
+          {
+            "id": 3,
+            "HoTen": "Nguyen Van A",
+            "SoDienThoai": null,
+            "Email": "testuser_1793325966444@gmail.com",
+            "NgaySinh": null,
+            "GioiTinh": null,
+            "NgayTao": "2026-10-30T02:06:06.000Z",
+            "TrangThaiXacThuc": {
+              "type": "Buffer",
+              "data": [
+                1
+              ]
+            }
+          },
+          {
+            "id": 1,
+            "HoTen": "Nguyễn Văn Mua",
+            "SoDienThoai": null,
+            "Email": "khachhang@gmail.com",
+            "NgaySinh": null,
+            "GioiTinh": null,
+            "NgayTao": "2026-09-19T03:57:47.000Z",
+            "TrangThaiXacThuc": {
+              "type": "Buffer",
+              "data": [
+                1
+              ]
+            }
+          },
+          {
+            "id": 2,
+            "HoTen": "cong",
+            "SoDienThoai": null,
+            "Email": "cong@gmail.com",
+            "NgaySinh": null,
+            "GioiTinh": null,
+            "NgayTao": "2026-09-19T03:57:47.000Z",
+            "TrangThaiXacThuc": {
+              "type": "Buffer",
+              "data": [
+                1
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "TC-ADMUSER-002",
+      "name": "Cap nhat thong tin nguoi dung (Admin)",
+      "passed": true,
+      "status": 200,
+      "expectedStatus": 200,
+      "body": {
+        "success": true,
+        "message": "Cập nhật người dùng thành công."
+      }
+    },
+    {
+      "id": "TC-ADMUSER-003",
+      "name": "Cap nhat nguoi dung khong ton tai --> 404",
+      "passed": true,
+      "status": 404,
+      "expectedStatus": 404,
+      "body": {
+        "success": false,
+        "message": "Không tìm thấy người dùng để cập nhật."
+      }
+    },
+    {
+      "id": "TC-ADMUSER-004",
+      "name": "Xoa nguoi dung hop le",
+      "passed": true,
+      "status": 200,
+      "expectedStatus": 200,
+      "body": {
+        "success": true,
+        "message": "✅ Xóa người dùng và toàn bộ dữ liệu liên quan thành công!"
+      }
+    },
+    {
+      "id": "TC-ADMUSER-005",
+      "name": "Xoa nguoi dung khong ton tai --> 404",
+      "passed": true,
+      "status": 404,
+      "expectedStatus": 404,
+      "body": {
+        "success": false,
+        "message": "Không tìm thấy người dùng để xóa."
+      }
+    },
+    {
+      "id": "TC-ADMEVT-001",
+      "name": "Lay danh sach su kien (Admin)",
+      "passed": true,
+      "status": 200,
+      "expectedStatus": 200,
+      "body": {
+        "success": true,
+        "events": [
+          {
+            "id": 23,
+            "TenChuongTrinh": "Trải Nghiệm Làm Nước Hoa Handmade",
+            "MoTa": "Khám phá nghệ thuật pha chế nước hoa cá nhân hóa.",
+            "NgayGioBatDau": "2028-02-14T03:00:00.000Z",
+            "DiaDiem": "Hồ Chí Minh",
+            "DanhSachNgheSi": null,
+            "TrangThai": "DangBan"
+          },
+          {
+            "id": 22,
+            "TenChuongTrinh": "Tour Tham Quan Vườn Hoa Sen Đà Lạt",
+            "MoTa": "Trải nghiệm không gian vườn hoa sen thơ mộng tại Đà Lạt.",
+            "NgayGioBatDau": "2028-02-01T01:00:00.000Z",
+            "DiaDiem": "Đà Lạt",
+            "DanhSachNgheSi": null,
+            "TrangThai": "DangBan"
+          },
+          {
+            "id": 21,
+            "TenChuongTrinh": "Lớp Học Làm Bánh Moss Cake Trang Trí Hoa",
+            "MoTa": "Học làm và trang trí bánh moss cake với hoa tươi.",
+            "NgayGioBatDau": "2028-01-18T07:00:00.000Z",
+            "DiaDiem": "Đà Lạt",
+            "DanhSachNgheSi": null,
+            "TrangThai": "DangBan"
+          },
+          {
+            "id": 20,
+            "TenChuongTrinh": "Triển Lãm SUBICHA Merchandise Collection",
+            "MoTa": "Triển lãm và bán hàng bộ sưu tập merchandise Subicha độc quyền.",
+            "NgayGioBatDau": "2028-01-12T02:00:00.000Z",
+            "DiaDiem": "Hồ Chí Minh",
+            "DanhSachNgheSi": null,
+            "TrangThai": "DangBan"
+          },
+          {
+            "id": 19,
+            "TenChuongTrinh": "Khóa Học Trang Trí Bánh Nghệ Thuật",
+            "MoTa": "Học cách trang trí bánh nghệ thuật với hoa và kem.",
+            "NgayGioBatDau": "2028-01-10T03:00:00.000Z",
+            "DiaDiem": "Hồ Chí Minh",
+            "DanhSachNgheSi": null,
+            "TrangThai": "DangBan"
+          },
+          {
+            "id": 18,
+            "TenChuongTrinh": "Biểu Diễn Rạp Khấn Quang Đô - Red Scarf Theatre",
+            "MoTa": "Biểu diễn sân khấu nghệ thuật đương đại hàng tuần.",
+            "NgayGioBatDau": "2028-01-05T12:30:00.000Z",
+            "DiaDiem": "Hà Nội",
+            "DanhSachNgheSi": "Key Connection Production",
+            "TrangThai": "DangBan"
+          },
+          {
+            "id": 17,
+            "TenChuongTrinh": "Vở Kịch Bổ Lạc - VẤN VƠI TRÁNH VẠNG",
+            "MoTa": "Vở kịch hài hước dành cho cả gia đình.",
+            "NgayGioBatDau": "2027-12-30T12:00:00.000Z",
+            "DiaDiem": "Hà Nội",
+            "DanhSachNgheSi": "Đoàn kịch Bổ Lạc",
+            "TrangThai": "DangBan"
+          },
+          {
+            "id": 16,
+            "TenChuongTrinh": "Chiếu Phim Kịch Thiếu Nhi - Phiêu Lưu Vương Quốc Tâm Hồn",
+            "MoTa": "Trải nghiệm vở kịch thiếu nhi đầy màu sắc và cảm xúc.",
+            "NgayGioBatDau": "2028-01-20T12:30:00.000Z",
+            "DiaDiem": "Hà Nội",
+            "DanhSachNgheSi": "Oril Nguyễn",
+            "TrangThai": "DangBan"
+          },
+          {
+            "id": 15,
+            "TenChuongTrinh": "Trải Nghiệm Làm Nến Thơm Trang Trí",
+            "MoTa": "Học làm nến thơm trang trí Giáng sinh độc đáo.",
+            "NgayGioBatDau": "2028-01-15T03:00:00.000Z",
+            "DiaDiem": "Hồ Chí Minh",
+            "DanhSachNgheSi": null,
+            "TrangThai": "DangBan"
+          },
+          {
+            "id": 14,
+            "TenChuongTrinh": "Lớp Học Làm Vòng Hoa Giáng Sinh",
+            "MoTa": "Làm vòng nguyệt quế Giáng sinh handmade cùng chuyên gia.",
+            "NgayGioBatDau": "2027-12-30T02:00:00.000Z",
+            "DiaDiem": "Hồ Chí Minh",
+            "DanhSachNgheSi": null,
+            "TrangThai": "DangBan"
+          },
+          {
+            "id": 13,
+            "TenChuongTrinh": "CAPTAIN BOY MINI CONCERT MẶT CHẠM MẶT",
+            "MoTa": "Mini concert của Captain Boy.",
+            "NgayGioBatDau": "2027-11-29T13:00:00.000Z",
+            "DiaDiem": "Nguyễn Du Stadium",
+            "DanhSachNgheSi": "Captain Boy",
+            "TrangThai": "DangBan"
+          },
+          {
+            "id": 12,
+            "TenChuongTrinh": "TRIỂN LÃM NGHỆ THUẬT CÔNG NGHỆ METASHOW",
+            "MoTa": "Trải nghiệm kính thực tế ảo AR/MR.",
+            "NgayGioBatDau": "2027-11-20T03:00:00.000Z",
+            "DiaDiem": "Lầu 4, 10 Mai Chí Thọ",
+            "DanhSachNgheSi": null,
+            "TrangThai": "DangBan"
+          },
+          {
+            "id": 11,
+            "TenChuongTrinh": "JSOLL OEOE The First Mini Album Showcase",
+            "MoTa": "Ra mắt album đầu tay của JSOLL.",
+            "NgayGioBatDau": "2027-11-25T12:00:00.000Z",
+            "DiaDiem": "TP.HCM",
+            "DanhSachNgheSi": "JSOLL",
+            "TrangThai": "DangBan"
+          },
+          {
+            "id": 10,
+            "TenChuongTrinh": "NHÀ XƯỞNG RỒNG Fan Meeting",
+            "MoTa": "Sự kiện giao lưu cùng các diễn viên tại Seoul.",
+            "NgayGioBatDau": "2027-11-11T11:30:00.000Z",
+            "DiaDiem": "Yonsei University, Seoul",
+            "DanhSachNgheSi": "Bùi Công Nam, Thanh Duy, Duy Khánh, Thiên Minh",
+            "TrangThai": "DangBan"
+          },
+          {
+            "id": 9,
+            "TenChuongTrinh": "SAIGON SAKE FEST 2026",
+            "MoTa": "Lễ hội ẩm thực và rượu Sake Nhật Bản.",
+            "NgayGioBatDau": "2027-12-13T11:00:00.000Z",
+            "DiaDiem": "Terrassa, 2nd Floor",
+            "DanhSachNgheSi": null,
+            "TrangThai": "DangBan"
+          },
+          {
+            "id": 8,
+            "TenChuongTrinh": "HÔN NHÂN NÀY GIỮ (Kịch Thái Dương)",
+            "MoTa": "Vở hài kịch gia đình cảm động.",
+            "NgayGioBatDau": "2027-11-28T13:00:00.000Z",
+            "DiaDiem": "Nhà Hát Kịch Idecaf",
+            "DanhSachNgheSi": "NSƯT Hữu Châu, Đại Nghĩa, Hồng Ánh",
+            "TrangThai": "DangBan"
+          },
+          {
+            "id": 7,
+            "TenChuongTrinh": "The Week of MICHELIN STARRED CHEFS",
+            "MoTa": "Sự kiện ẩm thực cao cấp.",
+            "NgayGioBatDau": "2027-11-26T11:30:00.000Z",
+            "DiaDiem": "LA VELA SAIGON HOTEL",
+            "DanhSachNgheSi": "13 đầu bếp danh tiếng thế giới",
+            "TrangThai": "DangBan"
+          },
+          {
+            "id": 6,
+            "TenChuongTrinh": "GS25 MUSIC FESTIVAL 2026",
+            "MoTa": "Lễ hội âm nhạc mùa đông.",
+            "NgayGioBatDau": "2027-11-22T12:00:00.000Z",
+            "DiaDiem": "Công Viên Sáng Tạo",
+            "DanhSachNgheSi": "Nhiều nghệ sĩ Hàn Quốc và Việt Nam",
+            "TrangThai": "DangBan"
+          },
+          {
+            "id": 5,
+            "TenChuongTrinh": "K-POP SUPER CONCERT 2026",
+            "MoTa": "Đại nhạc hội K-Pop.",
+            "NgayGioBatDau": "2027-11-22T11:00:00.000Z",
+            "DiaDiem": "Vạn Phúc City, TP.HCM",
+            "DanhSachNgheSi": "Xiumin, Chen, Đức Phúc, Arrc",
+            "TrangThai": "DangBan"
+          },
+          {
+            "id": 4,
+            "TenChuongTrinh": "Mơ Màng Show",
+            "MoTa": "Đêm nhạc Indie.",
+            "NgayGioBatDau": "2027-12-31T12:30:00.000Z",
+            "DiaDiem": "Cung Thể Thao Quần Ngựa",
+            "DanhSachNgheSi": null,
+            "TrangThai": "DangBan"
+          },
+          {
+            "id": 3,
+            "TenChuongTrinh": "Workshop Làm Nến Thơm",
+            "MoTa": "Tự tay làm nến thơm.",
+            "NgayGioBatDau": "2027-11-20T02:00:00.000Z",
+            "DiaDiem": "The Craft House",
+            "DanhSachNgheSi": null,
+            "TrangThai": "DangBan"
+          },
+          {
+            "id": 2,
+            "TenChuongTrinh": "Vở Kịch: Ngày Xửa Ngày Xưa 34",
+            "MoTa": "Chương trình kịch thiếu nhi.",
+            "NgayGioBatDau": "2028-11-15T11:00:00.000Z",
+            "DiaDiem": "Nhà Hát Bến Thành",
+            "DanhSachNgheSi": null,
+            "TrangThai": "DangBan"
+          },
+          {
+            "id": 1,
+            "TenChuongTrinh": "Hà Anh Tuấn - Chân Trời Rực Rỡ",
+            "MoTa": "Đêm nhạc huyền thoại.",
+            "NgayGioBatDau": "2028-12-24T13:00:00.000Z",
+            "DiaDiem": "Sân Lễ Hội Đền Hùng",
+            "DanhSachNgheSi": null,
+            "TrangThai": "DangBan"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TC-ADMEVT-008",
+      "name": "Tao su kien co ban thanh cong",
+      "passed": true,
+      "status": 200,
+      "expectedStatus": 200,
+      "body": {
+        "success": true,
+        "message": "Tạo chương trình thành công."
+      }
+    },
+    {
+      "id": "TC-ADMEVT-002",
+      "name": "Cap nhat su kien hop le",
+      "passed": true,
+      "status": 200,
+      "expectedStatus": 200,
+      "body": {
+        "success": true,
+        "message": "Cập nhật chương trình thành công."
+      }
+    },
+    {
+      "id": "TC-ADMEVT-003",
+      "name": "Cap nhat su kien khong ton tai --> 404",
+      "passed": true,
+      "status": 404,
+      "expectedStatus": 404,
+      "body": {
+        "success": false,
+        "message": "Không tìm thấy chương trình để cập nhật."
+      }
+    },
+    {
+      "id": "TC-ADMEVT-004",
+      "name": "Xoa su kien khong co ve da ban",
+      "passed": true,
+      "status": 200,
+      "expectedStatus": 200,
+      "body": {
+        "success": true,
+        "message": "✅ Xóa chương trình thành công!"
+      }
+    },
+    {
+      "id": "TC-ADMEVT-005",
+      "name": "Xoa su kien da co ve ban",
+      "passed": false,
+      "status": 500,
+      "expectedStatus": 409,
+      "body": {
+        "success": false,
+        "message": "Lỗi xóa loại chỗ ngồi."
+      }
+    },
+    {
+      "id": "TC-ADMEVT-006",
+      "name": "Xoa su kien TrangThai=DaDienRa",
+      "passed": "skip",
+      "reason": "Can su kien cu the trong DB"
+    },
+    {
+      "id": "TC-ADMEVT-007",
+      "name": "Xoa su kien TrangThai=Huy",
+      "passed": "skip",
+      "reason": "Can su kien cu the trong DB"
+    },
+    {
+      "id": "TC-ADMORDR-001",
+      "name": "Lay danh sach don hang (Admin)",
+      "passed": true,
+      "status": 200,
+      "expectedStatus": 200,
+      "body": {
+        "success": true,
+        "orders": [
+          {
+            "MaDonHang": 3,
+            "MaDonHangCode": "ORD25976377",
+            "TongTien": "150000.00",
+            "TrangThai": "ChoThanhToan",
+            "NgayTao": "2026-10-30T02:06:16.000Z",
+            "TenNguoiMua": "Admin Updated Name",
+            "EmailNguoiMua": "testuser_1793325966444@gmail.com"
+          },
+          {
+            "MaDonHang": 2,
+            "MaDonHangCode": "ORD25976342",
+            "TongTien": "200000.00",
+            "TrangThai": "ChoThanhToan",
+            "NgayTao": "2026-10-30T02:06:16.000Z",
+            "TenNguoiMua": "Admin Updated Name",
+            "EmailNguoiMua": "testuser_1793325966444@gmail.com"
+          },
+          {
+            "MaDonHang": 1,
+            "MaDonHangCode": "ORD25976193",
+            "TongTien": "100000.00",
+            "TrangThai": "Huy",
+            "NgayTao": "2026-10-30T02:06:16.000Z",
+            "TenNguoiMua": "Admin Updated Name",
+            "EmailNguoiMua": "testuser_1793325966444@gmail.com"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TC-ADMORDR-002",
+      "name": "Lay chi tiet don hang ID=3",
+      "passed": {
+        "MaDonHang": 3,
+        "MaDonHangCode": "ORD25976377",
+        "TongTien": "150000.00",
+        "TrangThai": "ChoThanhToan",
+        "NgayTao": "2026-10-30T02:06:16.000Z",
+        "TenNguoiMua": "Admin Updated Name",
+        "EmailNguoiMua": "testuser_1793325966444@gmail.com"
+      },
+      "status": 200,
+      "expectedStatus": 200,
+      "body": {
+        "success": true,
+        "order": {
+          "MaDonHang": 3,
+          "MaDonHangCode": "ORD25976377",
+          "TongTien": "150000.00",
+          "TrangThai": "ChoThanhToan",
+          "NgayTao": "2026-10-30T02:06:16.000Z",
+          "TenNguoiMua": "Admin Updated Name",
+          "EmailNguoiMua": "testuser_1793325966444@gmail.com"
+        }
+      }
+    },
+    {
+      "id": "TC-ADMORDR-003",
+      "name": "Lay chi tiet don hang khong ton tai --> 404",
+      "passed": true,
+      "status": 404,
+      "expectedStatus": 404,
+      "body": {
+        "success": false,
+        "message": "Không tìm thấy đơn hàng có ID: 99999."
+      }
+    },
+    {
+      "id": "TC-ADMORDR-004",
+      "name": "Xoa don hang trang thai ChoThanhToan",
+      "passed": true,
+      "status": 200,
+      "expectedStatus": 200,
+      "body": {
+        "success": true,
+        "message": "✅ Xóa đơn hàng #4 thành công!"
+      }
+    },
+    {
+      "id": "TC-ADMORDR-005",
+      "name": "Xoa don DaThanhToan --> 403",
+      "passed": "skip",
+      "reason": "Khong co don DaThanhToan trong DB"
+    },
+    {
+      "id": "TC-ADMORDR-006",
+      "name": "Xoa don hang trang thai Huy (ID=1)",
+      "passed": true,
+      "status": 200,
+      "expectedStatus": 200,
+      "body": {
+        "success": true,
+        "message": "✅ Xóa đơn hàng #1 thành công!"
+      }
+    },
+    {
+      "id": "TC-ADMORDR-007",
+      "name": "Xoa don hang HoanTien",
+      "passed": "skip",
+      "reason": "Khong co don hang HoanTien trong DB"
+    },
+    {
+      "id": "TC-ADMORDR-008",
+      "name": "Xoa don hang khong ton tai --> 404",
+      "passed": true,
+      "status": 404,
+      "expectedStatus": 404,
+      "body": {
+        "success": false,
+        "message": "Không tìm thấy đơn hàng."
+      }
+    },
+    {
+      "id": "TC-ADMPAY-001",
+      "name": "Lay danh sach thanh toan (Admin)",
+      "passed": true,
+      "status": 200,
+      "expectedStatus": 200,
+      "body": {
+        "success": true,
+        "payments": [
+          {
+            "MaThanhToan": 1,
+            "MaGiaoDich": "TXN-TEST-1793325976354",
+            "SoTien": "200000.00",
+            "TrangThaiThanhToan": "ChoXuLy",
+            "NgayThanhToan": "2026-10-30T02:06:16.000Z",
+            "MaDonHangCode": "ORD25976342",
+            "DonHangMaDonHang": 2,
+            "TenPhuongThuc": "VNPay/Ứng dụng ngân hàng"
+          },
+          {
+            "MaThanhToan": 2,
+            "MaGiaoDich": "TXN-1793325976388",
+            "SoTien": "150000.00",
+            "TrangThaiThanhToan": "ChoXuLy",
+            "NgayThanhToan": "2026-10-30T02:06:16.000Z",
+            "MaDonHangCode": "ORD25976377",
+            "DonHangMaDonHang": 3,
+            "TenPhuongThuc": "VNPay/Ứng dụng ngân hàng"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TC-ADMPAY-002",
+      "name": "Cap nhat trang thai thanh toan --> ThanhCong",
+      "passed": true,
+      "status": 200,
+      "expectedStatus": 200,
+      "body": {
+        "success": true,
+        "message": "✅ Cập nhật Thanh Toán và đồng bộ Đơn hàng sang [DaThanhToan] thành công!",
+        "finalOrderStatus": "DaThanhToan"
+      }
+    },
+    {
+      "id": "TC-ADMPAY-003",
+      "name": "Cap nhat trang thai thanh toan --> ThatBai",
+      "passed": true,
+      "status": 200,
+      "expectedStatus": 200,
+      "body": {
+        "success": true,
+        "message": "✅ Cập nhật Thanh Toán và đồng bộ Đơn hàng sang [Huy] thành công!",
+        "finalOrderStatus": "Huy"
+      }
+    },
+    {
+      "id": "TC-ADMPAY-004",
+      "name": "Cap nhat trang thai thanh toan --> ChoXuLy",
+      "passed": true,
+      "status": 200,
+      "expectedStatus": 200,
+      "body": {
+        "success": true,
+        "message": "✅ Cập nhật Thanh Toán và đồng bộ Đơn hàng sang [ChoThanhToan] thành công!",
+        "finalOrderStatus": "ChoThanhToan"
+      }
+    },
+    {
+      "id": "TC-ADMPAY-005",
+      "name": "Cap nhat trang thai thanh toan khong hop le --> 400",
+      "passed": true,
+      "status": 400,
+      "expectedStatus": 400,
+      "body": {
+        "success": false,
+        "message": "Trạng thái cập nhật không hợp lệ."
+      }
+    },
+    {
+      "id": "TC-ADMTKT-001",
+      "name": "Lay danh sach don da thanh toan (grouped)",
+      "passed": true,
+      "status": 200,
+      "expectedStatus": 200,
+      "body": {
+        "success": true,
+        "orders": []
+      }
+    },
+    {
+      "id": "TC-ADMTKT-002",
+      "name": "Lay ve don hang ton tai",
+      "passed": "skip",
+      "reason": "Khong co don DaThanhToan trong DB"
+    },
+    {
+      "id": "TC-ADMTKT-003",
+      "name": "Lay ve don hang khong ton tai --> 404",
+      "passed": true,
+      "status": 404,
+      "expectedStatus": 404,
+      "body": {
+        "success": false,
+        "message": "Không tìm thấy vé cho đơn hàng này."
+      }
+    },
+    {
+      "id": "TC-STAT-001",
+      "name": "Thong ke trong ngay (daily stats)",
+      "passed": true,
+      "status": 200,
+      "expectedStatus": 200,
+      "body": {
+        "success": true,
+        "stats": {
+          "TongDoanhThu": "0.00",
+          "TongVeBan": "0",
+          "TongDonHang": 0,
+          "TongNguoiDungMoi": 2
+        }
+      }
+    },
+    {
+      "id": "TC-STAT-002",
+      "name": "Doanh thu 30 ngay (revenue-daily)",
+      "passed": true,
+      "status": 200,
+      "expectedStatus": 200,
+      "body": {
+        "success": true,
+        "revenue": [
+          {
+            "Ngay": "2026-10-01",
+            "DoanhThu": 0
+          },
+          {
+            "Ngay": "2026-10-02",
+            "DoanhThu": 0
+          },
+          {
+            "Ngay": "2026-10-03",
+            "DoanhThu": 0
+          },
+          {
+            "Ngay": "2026-10-04",
+            "DoanhThu": 0
+          },
+          {
+            "Ngay": "2026-10-05",
+            "DoanhThu": 0
+          },
+          {
+            "Ngay": "2026-10-06",
+            "DoanhThu": 0
+          },
+          {
+            "Ngay": "2026-10-07",
+            "DoanhThu": 0
+          },
+          {
+            "Ngay": "2026-10-08",
+            "DoanhThu": 0
+          },
+          {
+            "Ngay": "2026-10-09",
+            "DoanhThu": 0
+          },
+          {
+            "Ngay": "2026-10-10",
+            "DoanhThu": 0
+          },
+          {
+            "Ngay": "2026-10-11",
+            "DoanhThu": 0
+          },
+          {
+            "Ngay": "2026-10-12",
+            "DoanhThu": 0
+          },
+          {
+            "Ngay": "2026-10-13",
+            "DoanhThu": 0
+          },
+          {
+            "Ngay": "2026-10-14",
+            "DoanhThu": 0
+          },
+          {
+            "Ngay": "2026-10-15",
+            "DoanhThu": 0
+          },
+          {
+            "Ngay": "2026-10-16",
+            "DoanhThu": 0
+          },
+          {
+            "Ngay": "2026-10-17",
+            "DoanhThu": 0
+          },
+          {
+            "Ngay": "2026-10-18",
+            "DoanhThu": 0
+          },
+          {
+            "Ngay": "2026-10-19",
+            "DoanhThu": 0
+          },
+          {
+            "Ngay": "2026-10-20",
+            "DoanhThu": 0
+          },
+          {
+            "Ngay": "2026-10-21",
+            "DoanhThu": 0
+          },
+          {
+            "Ngay": "2026-10-22",
+            "DoanhThu": 0
+          },
+          {
+            "Ngay": "2026-10-23",
+            "DoanhThu": 0
+          },
+          {
+            "Ngay": "2026-10-24",
+            "DoanhThu": 0
+          },
+          {
+            "Ngay": "2026-10-25",
+            "DoanhThu": 0
+          },
+          {
+            "Ngay": "2026-10-26",
+            "DoanhThu": 0
+          },
+          {
+            "Ngay": "2026-10-27",
+            "DoanhThu": 0
+          },
+          {
+            "Ngay": "2026-10-28",
+            "DoanhThu": 0
+          },
+          {
+            "Ngay": "2026-10-29",
+            "DoanhThu": 0
+          },
+          {
+            "Ngay": "2026-10-30",
+            "DoanhThu": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "TC-STAT-003",
+      "name": "So don hang 30 ngay (orders-daily)",
+      "passed": true,
+      "status": 200,
+      "expectedStatus": 200,
+      "body": {
+        "success": true,
+        "orders": [
+          {
+            "Ngay": "2026-10-01",
+            "SoDonHang": 0
+          },
+          {
+            "Ngay": "2026-10-02",
+            "SoDonHang": 0
+          },
+          {
+            "Ngay": "2026-10-03",
+            "SoDonHang": 0
+          },
+          {
+            "Ngay": "2026-10-04",
+            "SoDonHang": 0
+          },
+          {
+            "Ngay": "2026-10-05",
+            "SoDonHang": 0
+          },
+          {
+            "Ngay": "2026-10-06",
+            "SoDonHang": 0
+          },
+          {
+            "Ngay": "2026-10-07",
+            "SoDonHang": 0
+          },
+          {
+            "Ngay": "2026-10-08",
+            "SoDonHang": 0
+          },
+          {
+            "Ngay": "2026-10-09",
+            "SoDonHang": 0
+          },
+          {
+            "Ngay": "2026-10-10",
+            "SoDonHang": 0
+          },
+          {
+            "Ngay": "2026-10-11",
+            "SoDonHang": 0
+          },
+          {
+            "Ngay": "2026-10-12",
+            "SoDonHang": 0
+          },
+          {
+            "Ngay": "2026-10-13",
+            "SoDonHang": 0
+          },
+          {
+            "Ngay": "2026-10-14",
+            "SoDonHang": 0
+          },
+          {
+            "Ngay": "2026-10-15",
+            "SoDonHang": 0
+          },
+          {
+            "Ngay": "2026-10-16",
+            "SoDonHang": 0
+          },
+          {
+            "Ngay": "2026-10-17",
+            "SoDonHang": 0
+          },
+          {
+            "Ngay": "2026-10-18",
+            "SoDonHang": 0
+          },
+          {
+            "Ngay": "2026-10-19",
+            "SoDonHang": 0
+          },
+          {
+            "Ngay": "2026-10-20",
+            "SoDonHang": 0
+          },
+          {
+            "Ngay": "2026-10-21",
+            "SoDonHang": 0
+          },
+          {
+            "Ngay": "2026-10-22",
+            "SoDonHang": 0
+          },
+          {
+            "Ngay": "2026-10-23",
+            "SoDonHang": 0
+          },
+          {
+            "Ngay": "2026-10-24",
+            "SoDonHang": 0
+          },
+          {
+            "Ngay": "2026-10-25",
+            "SoDonHang": 0
+          },
+          {
+            "Ngay": "2026-10-26",
+            "SoDonHang": 0
+          },
+          {
+            "Ngay": "2026-10-27",
+            "SoDonHang": 0
+          },
+          {
+            "Ngay": "2026-10-28",
+            "SoDonHang": 0
+          },
+          {
+            "Ngay": "2026-10-29",
+            "SoDonHang": 0
+          },
+          {
+            "Ngay": "2026-10-30",
+            "SoDonHang": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "TC-STAT-004",
+      "name": "Ty le ve theo gia (ticket-ratio)",
+      "passed": true,
+      "status": 200,
+      "expectedStatus": 200,
+      "body": {
+        "success": true,
+        "ratio": []
+      }
+    }
+  ]
+}

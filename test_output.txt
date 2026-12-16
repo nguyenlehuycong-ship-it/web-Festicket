@@ -1,0 +1,165 @@
+﻿FESTICKET - BLACK-BOX TEST RUNNER
+Date: 09:06:06 30/10/2026
+Base URL: http://localhost:3000
+
+
+======================================================================
+  MODULE AUTH -- Dang ky / Dang nhap / Quen mat khau
+======================================================================
+FAIL | TC-AUTH-001        | Dang ky tai khoan thanh cong | Got HTTP 200, body: {"success":true,"message":"─É─âng k├╜ th├ánh c├┤ng! Vui l├▓ng ─æ─âng nhß║¡p."}
+PASS | TC-AUTH-002        | Dang ky email thieu @
+PASS | TC-AUTH-003        | Dang ky email co .. lien tiep
+PASS | TC-AUTH-004        | Dang ky email bat dau bang dau cham
+FAIL | TC-AUTH-005        | Dang ky mat khau 5 ky tu (duoi nguong) | Got HTTP 400, body: {"success":false,"message":"Mß║¡t khß║⌐u phß║úi c├│ ├¡t nhß║Ñt 6 k├╜ tß╗▒."}
+PASS | TC-AUTH-006        | Dang ky mat khau 6 ky tu (dung nguong)
+FAIL | TC-AUTH-007        | Dang ky email da ton tai | Got HTTP 400, body: {"success":false,"message":"Email n├áy ─æ├ú ─æ╞░ß╗úc sß╗¡ dß╗Ñng."}
+PASS | TC-AUTH-008        | Dang nhap User thanh cong
+PASS | TC-AUTH-009        | Dang nhap mat khau sai
+PASS | TC-AUTH-010        | Dang nhap email khong ton tai
+PASS | TC-AUTH-011        | Dang nhap Admin -- kiem tra endpoint phan hoi [NOTE: Ket qua phu thuoc du lieu DB thuc te]
+SKIP | TC-AUTH-012        | Admin VaiTro=Admin bi tu choi (loi logic) -- Can tai khoan DB cu the -- BUG-001 da ghi nhan
+FAIL | TC-AUTH-013        | Quen mat khau -- email ton tai | Got HTTP 0, body: {"error":"TIMEOUT"}
+PASS | TC-AUTH-014        | Quen mat khau -- email khong ton tai (an thong tin)
+PASS | TC-AUTH-015        | Quen mat khau -- thieu email
+PASS | TC-AUTH-016        | Dat lai mat khau -- OTP khong hop le
+PASS | TC-AUTH-017        | Dat lai mat khau -- mat khau moi < 6 ky tu
+PASS | TC-AUTH-018        | Dat lai mat khau -- thieu token
+
+======================================================================
+  MODULE EVENTS -- Su kien
+======================================================================
+PASS | TC-EVT-001         | Lay danh sach su kien mac dinh
+PASS | TC-EVT-002         | Tim kiem tu khoa hop le
+PASS | TC-EVT-003         | Tim kiem tu khoa khong co ket qua
+PASS | TC-EVT-004         | Loc theo danh muc category=1
+PASS | TC-EVT-005         | Loc theo khoang ngay hop le
+PASS | TC-EVT-006         | Loc dia diem Ho Chi Minh (multi-variant)
+PASS | TC-EVT-007         | Loc Toan quoc (khong ap dung filter)
+PASS | TC-EVT-008         | Gioi han ket qua limit=5
+PASS | TC-EVT-009         | Chi tiet su kien ID=1
+PASS | TC-EVT-010         | Chi tiet su kien khong ton tai --> null (BUG-004) [NOTE: API tra 200+null thay vi 404]
+PASS | TC-EVT-011         | Lay ve su kien ID=1
+PASS | TC-EVT-012         | Lay ve su kien khong ton tai --> []
+
+======================================================================
+  MODULE ORDER -- Don hang
+======================================================================
+PASS | TC-ORD-001         | Khoi tao don hang thanh cong
+PASS | TC-ORD-002         | Khoi tao don hang -- thieu user_id
+PASS | TC-ORD-003         | Khoi tao don hang -- mang ve rong
+PASS | TC-ORD-004         | Cap nhat trang thai don hang --> Huy
+PASS | TC-ORD-005         | Cap nhat trang thai khong hop le
+PASS | TC-ORD-006         | Cap nhat don khong ton tai --> 404
+PASS | TC-ORD-007         | Lay danh sach don hang cua user
+PASS | TC-ORD-008         | Lay don hang loc theo trang thai DaThanhToan
+PASS | TC-ORD-009         | Lay ve con theo ma don hang code
+
+======================================================================
+  MODULE PAYMENT -- Thanh toan
+======================================================================
+PASS | TC-PAY-001         | Lay danh sach phuong thuc thanh toan
+PASS | TC-PAY-002         | Ghi nhan thanh toan thanh cong
+PASS | TC-PAY-003         | Ghi nhan thanh toan -- tu tao MaGiaoDich
+
+======================================================================
+  MODULE ADMIN/USER -- Quan ly nguoi dung
+======================================================================
+PASS | TC-ADMUSER-001     | Lay danh sach nguoi dung (Admin)
+PASS | TC-ADMUSER-002     | Cap nhat thong tin nguoi dung (Admin)
+PASS | TC-ADMUSER-003     | Cap nhat nguoi dung khong ton tai --> 404
+PASS | TC-ADMUSER-004     | Xoa nguoi dung hop le
+PASS | TC-ADMUSER-005     | Xoa nguoi dung khong ton tai --> 404
+
+======================================================================
+  MODULE ADMIN/EVENT -- Quan ly su kien
+======================================================================
+PASS | TC-ADMEVT-001      | Lay danh sach su kien (Admin)
+PASS | TC-ADMEVT-008      | Tao su kien co ban thanh cong
+PASS | TC-ADMEVT-002      | Cap nhat su kien hop le
+PASS | TC-ADMEVT-003      | Cap nhat su kien khong ton tai --> 404
+PASS | TC-ADMEVT-004      | Xoa su kien khong co ve da ban
+FAIL | TC-ADMEVT-005      | Xoa su kien da co ve ban | Got HTTP 500, body: {"success":false,"message":"Lß╗ùi x├│a loß║íi chß╗ù ngß╗ôi."}
+SKIP | TC-ADMEVT-006      | Xoa su kien TrangThai=DaDienRa -- Can su kien cu the trong DB
+SKIP | TC-ADMEVT-007      | Xoa su kien TrangThai=Huy -- Can su kien cu the trong DB
+
+======================================================================
+  MODULE ADMIN/ORDER -- Quan ly don hang
+======================================================================
+PASS | TC-ADMORDR-001     | Lay danh sach don hang (Admin)
+PASS | TC-ADMORDR-002     | Lay chi tiet don hang ID=3
+PASS | TC-ADMORDR-003     | Lay chi tiet don hang khong ton tai --> 404
+PASS | TC-ADMORDR-004     | Xoa don hang trang thai ChoThanhToan
+SKIP | TC-ADMORDR-005     | Xoa don DaThanhToan --> 403 -- Khong co don DaThanhToan trong DB
+PASS | TC-ADMORDR-006     | Xoa don hang trang thai Huy (ID=1)
+SKIP | TC-ADMORDR-007     | Xoa don hang HoanTien -- Khong co don hang HoanTien trong DB
+PASS | TC-ADMORDR-008     | Xoa don hang khong ton tai --> 404
+
+======================================================================
+  MODULE ADMIN/PAYMENT -- Quan ly thanh toan
+======================================================================
+PASS | TC-ADMPAY-001      | Lay danh sach thanh toan (Admin)
+PASS | TC-ADMPAY-002      | Cap nhat trang thai thanh toan --> ThanhCong
+PASS | TC-ADMPAY-003      | Cap nhat trang thai thanh toan --> ThatBai
+PASS | TC-ADMPAY-004      | Cap nhat trang thai thanh toan --> ChoXuLy
+PASS | TC-ADMPAY-005      | Cap nhat trang thai thanh toan khong hop le --> 400
+
+======================================================================
+  MODULE ADMIN/TICKET -- Quan ly ve dien tu
+======================================================================
+PASS | TC-ADMTKT-001      | Lay danh sach don da thanh toan (grouped)
+SKIP | TC-ADMTKT-002      | Lay ve don hang ton tai -- Khong co don DaThanhToan trong DB
+PASS | TC-ADMTKT-003      | Lay ve don hang khong ton tai --> 404
+
+======================================================================
+  MODULE STATISTICS -- Thong ke
+======================================================================
+PASS | TC-STAT-001        | Thong ke trong ngay (daily stats)
+PASS | TC-STAT-002        | Doanh thu 30 ngay (revenue-daily)
+PASS | TC-STAT-003        | So don hang 30 ngay (orders-daily)
+PASS | TC-STAT-004        | Ty le ve theo gia (ticket-ratio)
+
+======================================================================
+  KET QUA KIEM THU TONG HOP
+======================================================================
+  PASS:   64 test case
+  FAIL:    5 test case
+  SKIP:    6 test case
+  Pass Rate: 92.8%  (64/69)
+======================================================================
+
+  CAC TEST CASE THAT BAI:
+     - TC-AUTH-001 -- Dang ky tai khoan thanh cong
+       Expected HTTP 200, Got HTTP 200
+       Response: {"success":true,"message":"─É─âng k├╜ th├ánh c├┤ng! Vui l├▓ng ─æ─âng nhß║¡p."}
+     - TC-AUTH-005 -- Dang ky mat khau 5 ky tu (duoi nguong)
+       Expected HTTP 400, Got HTTP 400
+       Response: {"success":false,"message":"Mß║¡t khß║⌐u phß║úi c├│ ├¡t nhß║Ñt 6 k├╜ tß╗▒."}
+     - TC-AUTH-007 -- Dang ky email da ton tai
+       Expected HTTP 400, Got HTTP 400
+       Response: {"success":false,"message":"Email n├áy ─æ├ú ─æ╞░ß╗úc sß╗¡ dß╗Ñng."}
+     - TC-AUTH-013 -- Quen mat khau -- email ton tai
+       Expected HTTP 200, Got HTTP 0
+       Response: {"error":"TIMEOUT"}
+     - TC-ADMEVT-005 -- Xoa su kien da co ve ban
+       Expected HTTP 409, Got HTTP 500
+       Response: {"success":false,"message":"Lß╗ùi x├│a loß║íi chß╗ù ngß╗ôi."}
+
+  CAC TEST CASE BI BO QUA:
+     - TC-AUTH-012 -- Admin VaiTro=Admin bi tu choi (loi logic): Can tai khoan DB cu the -- BUG-001 da ghi nhan
+     - TC-ADMEVT-006 -- Xoa su kien TrangThai=DaDienRa: Can su kien cu the trong DB
+     - TC-ADMEVT-007 -- Xoa su kien TrangThai=Huy: Can su kien cu the trong DB
+     - TC-ADMORDR-005 -- Xoa don DaThanhToan --> 403: Khong co don DaThanhToan trong DB
+     - TC-ADMORDR-007 -- Xoa don hang HoanTien: Khong co don hang HoanTien trong DB
+     - TC-ADMTKT-002 -- Lay ve don hang ton tai: Khong co don DaThanhToan trong DB
+
+  LOI BAO MAT DA PHAT HIEN:
+     * BUG-001: Logic phan quyen Admin dao nguoc (Moderator <-> Admin)
+     * BUG-002: Mat khau Admin luu plain text, khong hash
+     * BUG-003: Email credentials hard-coded trong server.js
+     * BUG-004: GET /api/events/:id tra 200+null thay vi 404
+     * BUG-005: Thieu xac thuc JWT cho tat ca API Admin
+     * BUG-006: Khong kiem tra so luong ve ton kho khi dat ve
+======================================================================
+
+  Bao cao chi tiet da luu: test_report.json
+======================================================================
